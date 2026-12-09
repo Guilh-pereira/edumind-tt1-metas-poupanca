@@ -27,3 +27,19 @@ export interface SavingData {
   metas: SavingGoal[]; //array de metas
   movimentacoes: MoneyMovement[]; //array de movimentacoes
 }
+
+/**
+ * Representa o resultado das três conquistas disponíveis
+ *
+ * Cada propriedade indica se o estudante conseguiu atingir a condição
+ */
+export interface AchievementResults {
+  // Indica se foi realizado pelo menos um depósito
+  firstStep: boolean;
+
+  // Indica se foi realizado três depósitos em três semanas consecutivas
+  consistency: boolean;
+
+  // Indica se o saldo alcançou pelo menos 50% da meta
+  halfway: boolean;
+}
