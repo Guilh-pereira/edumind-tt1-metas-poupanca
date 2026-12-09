@@ -20,7 +20,10 @@ function getRequiredString(
   return value;
 }
 
-// Verifica se um campo é um número positivo e finito
+/**
+ * Verifica se um campo é um número positivo, finito e
+ * se tem até duas casas decimais
+ */
 function getPositiveNumber(
   record: Record<string, unknown>,
   field: string,
@@ -30,6 +33,10 @@ function getPositiveNumber(
 
   if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) {
     throw new Error(`${context}.${field} deve ser um número positivo e finito.`);
+  }
+
+  if (Math.round(value * 100) / 100 !== value) {
+    throw new Error(`${context}.${field} deve possuir no máximo duas casas decimais`);
   }
 
   return value;
