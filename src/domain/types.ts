@@ -43,3 +43,30 @@ export interface AchievementResults {
   // Indica se o saldo alcançou pelo menos 50% da meta
   halfway: boolean;
 }
+
+/**
+ * Representa o resumo financeiro de um estudante apresentado como JSON
+ *
+ */
+export interface StudentResult {
+  estudanteId: string;
+  meta: {
+    descricao: string;
+    valorMeta: number;
+  } | null;
+  saldoPoupado: number;
+  depositosPorCategoria: Record<string, number>;
+  percentualMeta: number | null;
+  conquistas: {
+    primeiroPasso: boolean;
+    constancia: boolean;
+    meioCaminho: boolean;
+  };
+}
+
+/**
+ * Representa a estrutura completa do JSON de saída
+ */
+export interface ProcessingResult {
+  resultados: StudentResult[];
+}
